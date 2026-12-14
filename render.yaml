@@ -3,44 +3,48 @@ services:
     name: SHORTNERBYPASS
     env: python
     buildCommand: pip install -r requirements.txt
-    startCommand: python bot.py
+    startCommand: python main.py
     plan: free
     autoDeploy: true
     healthCheckPath: /health
     envVars:
       - key: PORT
-        value: 5000
+        sync: false
       - key: BOT_TOKEN
         sync: false
       - key: BOT_USERNAME
-        sync: false
+        value: "TheLinkzoBot"
       - key: OWNER_ID
         sync: false
+      - key: ADMIN_IDS
+        sync: false
+      - key: LOGS_CHANNEL_ID
+        sync: false
+      - key: DEVELOPER
+        value: "@ProviderBotz"
+      - key: FSUB_CHANNEL
+        value: "@ProviderBotz"
       - key: TELEGRAM_API_ID
         sync: false
       - key: TELEGRAM_API_HASH
         sync: false
       - key: TELEGRAM_SESSION
         sync: false
-      - key: DZHQ_BOT_USERNAME
-        value: "@DZHQ_BypassBot"
-      - key: ALEX_BOT_USERNAME
+      - key: BYPASS_BOT_1
         value: "@alexbypassbot"
-      - key: PUBLIC_URL
+      - key: BYPASS_BOT_2
+        value: "@DZHQ_BypassBot"
+      - key: BYPASS_BOT_3
         sync: false
-      - key: SECRET_KEY
-        generateValue: true
-      - key: ADMIN_PASSWORD
+      - key: BYPASS_GROUP_1
         sync: false
-      - key: BYPASS_IDLE_TIMEOUT_SEC
-        value: "30"
-      - key: ALEX_DM_TIMEOUT_SEC
-        value: "75"
+      - key: BYPASS_GROUP_2
+        sync: false
+      - key: GROUP_BYPASS_CMD
+        value: "/b"
+      - key: AUTO_DELETE_SECONDS
+        value: "300"
       - key: MAX_BYPASS_TIMEOUT_SEC
-        value: "120"
+        value: "90"
       - key: RATE_LIMIT_SECONDS
         value: "3"
-      - key: MAX_CONCURRENT_PER_USER
-        value: "2"
-      - key: TRACE_BOTS
-        value: "false"
