@@ -29,4 +29,4 @@ HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \
     CMD curl -f http://localhost:${PORT:-5000}/health || exit 1
 
 # Start the unified bot and server
-CMD ["python", "bot.py"]
+CMD ["python", "main.py"]
